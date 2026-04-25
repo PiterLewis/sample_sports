@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --grain-opacity: 0.035;
+  }
+  html {
+    background: #0A1628;
+    color: #F5F0E8;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply font-sans bg-ink-800 text-cream-100;
+    background-image:
+      radial-gradient(at 12% 8%, rgba(212, 162, 76, 0.10) 0, transparent 45%),
+      radial-gradient(at 88% 92%, rgba(122, 31, 43, 0.08) 0, transparent 50%),
+      linear-gradient(180deg, #0A1628 0%, #070D17 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: #D4A24C;
+    color: #0A1628;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-display tracking-tightest;
+    font-feature-settings: "ss01", "ss02", "liga", "kern";
+    font-variation-settings: "opsz" 144;
+  }
+
+  .eyebrow {
+    @apply font-mono uppercase text-[11px] tracking-[0.28em] text-amber-300;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ticket {
+    --notch: 12px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, transparent 99%, #000 100%) left / 100% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, transparent 99%, #000 100%) right / 100% 100% no-repeat;
+    -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+  }
+
+  .perforated {
+    background-image:
+      linear-gradient(to right, rgba(245, 240, 232, 0.4) 50%, transparent 0);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 1px;
+  }
+
+  .live-dot {
+    @apply relative inline-flex h-2 w-2;
+  }
+  .live-dot::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-ruby-500;
+  }
+  .live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-ruby-500 animate-pulse-slow;
+  }
+
+  .scoreboard {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .editorial-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245, 240, 232, 0.3), transparent);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-amber-400 text-ink-900 font-medium tracking-wide uppercase text-sm hover:bg-amber-300 transition-all duration-300;
+    box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.5);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px -8px rgba(212, 162, 76, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-cream-100/20 text-cream-100 hover:bg-cream-100/5 transition-all duration-300 uppercase tracking-wide text-sm font-medium;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono uppercase tracking-wider border border-cream-100/15 text-cream-100/80 rounded-full;
+  }
+}
+
+@layer utilities {
+  .stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.15s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.25s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.35s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.45s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.55s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.65s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.75s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
